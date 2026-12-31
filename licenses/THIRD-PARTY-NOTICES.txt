@@ -1,0 +1,42 @@
+Download Helper 1.7.9 — сторонние компоненты
+==============================================
+
+Автор программы: Суровов О.А. aka Armael — https://armael.ru/
+
+Собственный код Download Helper (приложение, расширение Chrome, скрипты
+сборки и тесты) распространяется по лицензии MIT; полный текст —
+DownloadHelper-LICENSE.txt и LICENSE в корне исходников. Лицензия MIT не
+заменяет лицензии перечисленных ниже сторонних компонентов.
+
+yt-dlp 2026.12.12
+  https://github.com/yt-dlp/yt-dlp
+  Лицензия Unlicense; полный текст — yt-dlp-LICENSE.txt.
+  Загружен официальный yt-dlp.exe; SHA-256:
+  4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6
+  (сверено с официальным SHA2-256SUMS релиза 2026.12.12).
+
+FFmpeg 9.1 essentials build
+  https://www.gyan.dev/ffmpeg/builds/
+  https://ffmpeg.org/
+  Лицензия GPL v3; полный текст — ffmpeg-LICENSE.txt, сведения сборки —
+  ffmpeg-README.txt. Используются ffmpeg.exe и ffprobe.exe из официальной
+  сборки Gyan 9.1 essentials; ZIP сборки SHA-256:
+  b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd
+  Исходный код FFmpeg доступен на https://ffmpeg.org/download.html и
+  https://www.gyan.dev/ffmpeg/builds/; исходники используемой сборки
+  предоставляются по запросу в течение трёх лет. Изменения в FFmpeg
+  не вносились.
+
+Deno 2.9.10 (x86_64-pc-windows-msvc)
+  https://github.com/denoland/deno
+  Лицензия MIT; полный текст — deno-LICENSE.md.
+  Используется для JS-решателя YouTube (EJS) через yt-dlp.
+  SHA-256 deno.exe: 428008ea031e5de664a50d321e1f628bde45d6d40d333e861868b1af412340b2
+
+Приложение также использует .NET Framework 4.8 (системный компонент Windows)
+и стандартные библиотеки Windows Forms.
+
+Cookies. При включённой опции cookies из браузера yt-dlp читает их локально;
+приложение не создаёт постоянных cookie-файлов при этом режиме. Если выбран
+cookies.txt, используется только указанный вами локальный файл. Cookies никогда
+не передаются третьим лицам.

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интеграция с Download Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">DH</div>
+    <div>
+      <h1>Интеграция с Download Helper</h1>
+      <p>Вход с сайтов, где вы уже авторизованы, попадает в загрузчик автоматически.</p>
+    </div>
+  </header>
+  <section class="card">
+    <div class="card-title">Поддерживаемые сайты</div>
+    <div id="sites" class="sites"></div>
+  </section>
+  <section class="card">
+    <div class="card-title">Состояние</div>
+    <div id="status" class="status">Загружаю состояние…</div>
+    <button id="sync" type="button">Синхронизировать вход</button>
+  </section>
+  <p class="hint">Вход передаётся напрямую приложению Download Helper на этом компьютере, без загрузок Chrome. Файл входа: «Загрузки» → DownloadHelper-Integration → login.txt. Данные не отправляются в интернет. Не передавайте файл другим людям.</p>
+  <footer>Download Helper · локальная интеграция</footer>
+  <script src="cookie-format.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

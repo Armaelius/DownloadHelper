@@ -1,0 +1,153 @@
+.dm-share-button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  flex: 0 0 auto;
+  width: 76px;
+  min-width: 76px;
+  padding: 0 0 4px;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+}
+
+.dm-share-icon {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #1466d6;
+  color: #fff;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.dm-share-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.dm-share-label {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.dm-share-button:hover .dm-share-icon {
+  background: #2276e6;
+  transform: translateY(-1px);
+}
+
+.dm-share-button:focus-visible .dm-share-icon {
+  outline: 2px solid #1466d6;
+  outline-offset: 2px;
+}
+
+.dm-share-button[disabled] {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.dm-share-button--primary {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin: 8px 0;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: #1466d6;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.dm-share-button--primary .dm-share-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.dm-share-button--primary .dm-share-label {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.dm-share-button--primary .dm-share-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dm-share-button--primary:hover .dm-share-icon {
+  background: transparent;
+  transform: none;
+}
+
+.dm-share-button--primary:hover .dm-share-label {
+  background: transparent;
+}
+
+.dm-share-button--primary:hover {
+  background: #2276e6;
+}
+
+.dm-share-toast {
+  box-sizing: border-box;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2147483647;
+  max-width: min(380px, calc(100vw - 48px));
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #162230;
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.dm-share-toast--error {
+  background: #a32626;
+}
+
+.dm-share-toast--hiding {
+  opacity: 0;
+}

@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Интеграция с Download Helper",
+  "version": "1.0.3",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqad/FVfslQKb9E88k8MIJrYuXTpVUfXvzdTvNHerLOvysIXYYQX7nHZgjekSsqBEkGpJmlOKJVkxhdOatxScs3flO/mWVzHk25jMN+MRYL9BvFtW3vkrP+ZcYk8as+Zbug85LFqFFin8jNJZuuNiI0Kcp0wDUvo9RXtcaGuO6rSVM5v7aZL2ypbSkoMsML/QkzviAaScTWC7KdpE8sEhdhVdVpC4ZqXi9hPpxwOtfiKh80Ni0i7GgcfK1K3Zj1N3cFuLebn+Rj46zLD0XGUTizlxqKuwDk6YypBEibf4ZrCnosf0jof+e8yKXNHba5m5pPK2JiRec2KWBv/tDXBCvQIDAQAB",
+  "description": "Передаёт вход с поддерживаемых сайтов загрузчику Download Helper. Данные остаются на этом компьютере.",
+  "permissions": ["cookies", "nativeMessaging", "storage", "alarms"],
+  "host_permissions": [
+    "*://*.instagram.com/*",
+    "*://*.tiktok.com/*",
+    "*://*.youtube.com/*",
+    "*://*.google.com/*",
+    "*://*.vk.com/*",
+    "*://*.vk.ru/*",
+    "*://*.vkvideo.ru/*",
+    "*://*.rutube.ru/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*",
+        "*://*.tiktok.com/*",
+        "*://*.vk.com/*",
+        "*://*.vk.ru/*",
+        "*://*.vkvideo.ru/*",
+        "*://*.rutube.ru/*"
+      ],
+      "js": ["share-url.js", "share-integration.js"],
+      "css": ["share-integration.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Интеграция с Download Helper",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>DownloadHelper</AssemblyName>
+    <RootNamespace>DownloadHelper</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.7.9</Version>
+    <FileVersion>1.7.9.0</FileVersion>
+    <Product>Download Helper</Product>
+    <AssemblyTitle>Download Helper — скачивание видео и фото</AssemblyTitle>
+    <Company>Суровов О.А. aka Armael</Company>
+    <Authors>Суровов О.А. aka Armael</Authors>
+    <Copyright>© 2026 Суровов О.А. aka Armael — https://armael.ru/ · yt-dlp — Unlicense, FFmpeg — GPL v3, Deno — MIT.</Copyright>
+    <PackageProjectUrl>https://armael.ru/</PackageProjectUrl>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\wizard\*.png" />
+  </ItemGroup>
+
+</Project>
