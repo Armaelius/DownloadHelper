@@ -1,0 +1,8 @@
+tools/
+app/bin/
+app/obj/
+release/
+.vs/
+*.user
+*.suo
+*.tmp
