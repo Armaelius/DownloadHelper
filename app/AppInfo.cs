@@ -3,7 +3,7 @@ namespace DownloadHelper
     internal static class AppInfo
     {
         public const string ProductName = "Download Helper";
-        public const string Version = "1.7.9";
+        public const string Version = "1.7.10";
         public const string Author = "Суровов О.А. aka Armael";
         public const string AuthorUrl = "https://armael.ru/";
         public const string WebsiteUrl = "https://downloadhelper.armael.ru/";

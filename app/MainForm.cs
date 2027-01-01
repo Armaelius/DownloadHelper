@@ -51,6 +51,7 @@ namespace DownloadHelper
         private TextBox _urlBox;
         private TextBox _folderBox;
         private RoundedButton _folderButton;
+        private FolderOpenIconButton _folderOpenButton;
         private RoundedButton _cookieButton;
         private Label _cookieStateLabel;
         private RoundedButton _downloadButton;
@@ -203,9 +204,24 @@ namespace DownloadHelper
                 AccessibleName = "Папка для сохранения",
                 Name = "FolderBox"
             };
+            const int folderIconSize = 32;
+            const int folderIconGap = 6;
+            int folderBoxWidth = right - labelX - actionW - folderIconSize - folderIconGap * 2;
             var folderShell = CreateInputShell(new Point(labelX, 170),
-                new Size(right - labelX - 10 - actionW, 32), _folderBox);
+                new Size(folderBoxWidth, 32), _folderBox);
             mainCard.Controls.Add(folderShell);
+            _folderOpenButton = new FolderOpenIconButton
+            {
+                Location = new Point(labelX + folderBoxWidth + folderIconGap, 170),
+                Size = new Size(folderIconSize, 32),
+                BackColor = AppTheme.SecondaryButton,
+                ForeColor = AppTheme.TextDark,
+                CornerRadius = 8,
+                Name = "OpenFolderButton",
+                AccessibleName = "Открыть папку в Проводнике"
+            };
+            _folderOpenButton.Click += (sender, args) => OpenDownloadFolder();
+            mainCard.Controls.Add(_folderOpenButton);
             _folderButton = MakeSecondaryButton("Обзор…", new Point(right - actionW, 170), new Size(actionW, 32), 9.0F);
             _folderButton.Click += (sender, args) => ChooseFolder();
             mainCard.Controls.Add(_folderButton);
@@ -333,11 +349,10 @@ namespace DownloadHelper
             _aboutLink.Click += (sender, args) => ShowAbout();
             Controls.Add(_aboutLink);
 
-            _helpButton = new RoundedButton
+            _helpButton = new HelpCircleButton
             {
-                Location = new Point(_aboutLink.Left - 36, 417),
-                Size = new Size(28, 24),
-                Text = "?",
+                Location = new Point(_aboutLink.Left - 32, 417),
+                Size = new Size(24, 24),
                 BackColor = AppTheme.SecondaryButton,
                 ForeColor = AppTheme.TextDark,
                 Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
@@ -354,6 +369,7 @@ namespace DownloadHelper
             };
             AcceptButton = _downloadButton;
             _toolTip.SetToolTip(_folderBox, "Готовый MP4 сохраняется в эту папку.");
+            _toolTip.SetToolTip(_folderOpenButton, "Открыть папку загрузок в Проводнике");
             _toolTip.SetToolTip(_cookieButton, "Необязательно. Помогает, если сайт просит войти или подтвердить возраст.");
             _toolTip.SetToolTip(_cookieStateLabel, "Текущий способ входа.");
             _toolTip.SetToolTip(_helpButton, "Как настроить вход для сайтов");
@@ -687,6 +703,30 @@ namespace DownloadHelper
                     _folderBox.Text = dlg.SelectedPath;
                     SaveSettingsSafe();
                 }
+            }
+        }
+
+        private void OpenDownloadFolder()
+        {
+            var folder = _settings.DownloadDirectory;
+            if (string.IsNullOrWhiteSpace(folder)) folder = _folderBox.Text;
+            if (string.IsNullOrWhiteSpace(folder)) return;
+            try
+            {
+                folder = Environment.ExpandEnvironmentVariables(folder.Trim());
+                Directory.CreateDirectory(folder);
+                var explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = explorer,
+                    Arguments = "\"" + folder + "\"",
+                    UseShellExecute = false
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Не удалось открыть папку: " + ex.Message, "Download Helper",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

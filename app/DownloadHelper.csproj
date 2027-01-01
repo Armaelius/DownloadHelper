@@ -10,8 +10,8 @@
     <RootNamespace>DownloadHelper</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.7.9</Version>
-    <FileVersion>1.7.9.0</FileVersion>
+    <Version>1.7.10</Version>
+    <FileVersion>1.7.10.0</FileVersion>
     <Product>Download Helper</Product>
     <AssemblyTitle>Download Helper — скачивание видео и фото</AssemblyTitle>
     <Company>Суровов О.А. aka Armael</Company>

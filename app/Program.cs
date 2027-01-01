@@ -27,36 +27,48 @@ namespace DownloadHelper
             {
                 return NativeHost.Run(args);
             }
-            try
+            if (!SingleInstance.TryAcquire())
             {
-                string extensionError;
-                ExtensionSetup.EnsureExtensionFiles(out extensionError);
-            }
-            catch
-            {
+                SingleInstance.ActivateExisting();
+                return 0;
             }
             try
             {
-                NativeHostRegistration.Ensure();
-            }
-            catch
-            {
-            }
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-            Application.ThreadException += (sender, args) => ReportFatal(args.Exception);
-            AppDomain.CurrentDomain.UnhandledException += (sender, args) => ReportFatal(args.ExceptionObject as Exception);
+                try
+                {
+                    string extensionError;
+                    ExtensionSetup.EnsureExtensionFiles(out extensionError);
+                }
+                catch
+                {
+                }
+                try
+                {
+                    NativeHostRegistration.Ensure();
+                }
+                catch
+                {
+                }
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+                Application.ThreadException += (sender, args) => ReportFatal(args.Exception);
+                AppDomain.CurrentDomain.UnhandledException += (sender, args) => ReportFatal(args.ExceptionObject as Exception);
 
-            try
-            {
-                Application.Run(new MainForm());
+                try
+                {
+                    Application.Run(new MainForm());
+                }
+                catch (Exception ex)
+                {
+                    ReportFatal(ex);
+                }
+                return 0;
             }
-            catch (Exception ex)
+            finally
             {
-                ReportFatal(ex);
+                SingleInstance.Release();
             }
-            return 0;
         }
 
         private static void ReportFatal(Exception ex)

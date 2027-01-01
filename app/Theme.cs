@@ -496,4 +496,90 @@ namespace DownloadHelper
                 (int)(color.B + (255 - color.B) * amount));
         }
     }
+
+    internal sealed class FolderOpenIconButton : RoundedButton
+    {
+        public FolderOpenIconButton()
+        {
+            Text = string.Empty;
+        }
+
+        protected override void OnPaint(PaintEventArgs pevent)
+        {
+            base.OnPaint(pevent);
+            var g = pevent.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            Color color = Enabled ? ForeColor : AppTheme.DisabledText;
+            float x = (Width - 22F) / 2F;
+            float y = (Height - 13F) / 2F - 5F;
+            var points = new[]
+            {
+                new PointF(x + 1F, y + 5F),
+                new PointF(x + 7F, y + 5F),
+                new PointF(x + 9F, y + 7F),
+                new PointF(x + 20F, y + 7F),
+                new PointF(x + 21F, y + 8F),
+                new PointF(x + 21F, y + 18F),
+                new PointF(x + 1F, y + 18F),
+                new PointF(x + 1F, y + 5F)
+            };
+            using (var path = new GraphicsPath())
+            {
+                path.AddLines(points);
+                using (var fill = new SolidBrush(Color.FromArgb(42, color)))
+                {
+                    g.FillPath(fill, path);
+                }
+                using (var pen = new Pen(color, 1.8F))
+                {
+                    pen.LineJoin = LineJoin.Round;
+                    g.DrawPath(pen, path);
+                }
+            }
+            using (var pen = new Pen(color, 1.8F))
+            {
+                pen.StartCap = LineCap.Round;
+                pen.EndCap = LineCap.Round;
+                pen.LineJoin = LineJoin.Round;
+                float ax = x + 12F;
+                float ay = y + 15F;
+                g.DrawLine(pen, ax, ay, ax + 6F, ay - 6F);
+                g.DrawLine(pen, ax + 1F, ay - 6F, ax + 6F, ay - 6F);
+                g.DrawLine(pen, ax + 6F, ay - 6F, ax + 6F, ay - 1F);
+            }
+        }
+    }
+
+    internal sealed class HelpCircleButton : RoundedButton
+    {
+        public HelpCircleButton()
+        {
+            Text = string.Empty;
+        }
+
+        protected override void OnPaint(PaintEventArgs pevent)
+        {
+            base.OnPaint(pevent);
+            var g = pevent.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            Color color = Enabled ? ForeColor : AppTheme.DisabledText;
+            using (var family = new FontFamily(Font.FontFamily.Name))
+            using (var path = new GraphicsPath())
+            {
+                float emSize = Font.SizeInPoints * g.DpiY / 72F;
+                path.AddString("?", family, (int)Font.Style, emSize, PointF.Empty, StringFormat.GenericTypographic);
+                var bounds = path.GetBounds();
+                using (var matrix = new Matrix())
+                {
+                    matrix.Translate((Width - bounds.Width) / 2F - bounds.Left,
+                        (Height - bounds.Height) / 2F - bounds.Top);
+                    path.Transform(matrix);
+                }
+                using (var brush = new SolidBrush(color))
+                {
+                    g.FillPath(brush, path);
+                }
+            }
+        }
+    }
 }

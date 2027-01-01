@@ -1,5 +1,5 @@
 ﻿#define MyAppName "Download Helper"
-#define MyAppVersion "1.7.9"
+#define MyAppVersion "1.7.10"
 #define MyAppPublisher "Суровов О.А. aka Armael"
 #define MyAppExeName "DownloadHelper.exe"
 
@@ -31,7 +31,7 @@ ShowLanguageDialog=no
 CloseApplications=yes
 RestartApplications=no
 RestartIfNeededByRun=no
-VersionInfoVersion=1.7.9.0
+VersionInfoVersion=1.7.10.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoCopyright=© 2026 Суровов О.А. aka Armael — https://armael.ru/
 VersionInfoDescription={#MyAppName} — установка

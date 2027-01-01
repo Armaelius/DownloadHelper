@@ -785,7 +785,7 @@ internal static class DownloadHelperTests
                     "native host writes login file");
                 SendNativeMessage(input, "{\"action\":\"ping\"}");
                 var pingResponse = ReadNativeMessage(output);
-                Check(pingResponse != null && pingResponse.Contains("\"ok\":true") && pingResponse.Contains("1.7.9"),
+                Check(pingResponse != null && pingResponse.Contains("\"ok\":true") && pingResponse.Contains("1.7.10"),
                     "native host ping returns version");
                 SendNativeMessage(input, "{\"action\":\"download\",\"url\":\"https://example.com/video\"}");
                 var badDownload = ReadNativeMessage(output);
